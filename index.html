@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingrid Budiș - Personal Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #F4F3EE; 
+            font-family: 'Inter', sans-serif;
+            color: #3D405B;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(44, 95, 93, 0.1) 0%, rgba(224, 122, 95, 0.1) 100%);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(44, 95, 93, 0.15);
+        }
+        .skill-bar {
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #E07A5F;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .counter {
+            font-family: 'Source Code Pro', monospace;
+            font-weight: 500;
+        }
+        .typing-cursor {
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        .particle-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        .content-overlay {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-semibold" style="font-family: 'Playfair Display', serif; color: #2C5F5D;">Ingrid Budiș</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-gray-900 font-medium">Home</a>
+                        <a href="volunteering.html" class="nav-link text-gray-600 hover:text-gray-900">Volunteering</a>
+                        <a href="projects.html" class="nav-link text-gray-600 hover:text-gray-900">Projects</a>
+                        <a href="practical_experience.html" class="nav-link text-gray-600 hover:text-gray-900">Experience</a>
+                        <a href="prizes.html" class="nav-link text-gray-600 hover:text-gray-900">Prizes</a>
+                        <a href="contact.html" class="nav-link text-gray-600 hover:text-gray-900">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-gray-900 font-medium">Home</a>
+                <a href="volunteering.html" class="block px-3 py-2 text-gray-600">Volunteering</a>
+                <a href="projects.html" class="block px-3 py-2 text-gray-600">Projects</a>
+                <a href="practical_experience.html" class="block px-3 py-2 text-gray-600">Experience</a>
+                <a href="prizes.html" class="block px-3 py-2 text-gray-600">Prizes</a>
+                <a href="contact.html" class="block px-3 py-2 text-gray-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center hero-bg overflow-hidden">
+        <div id="particle-container" class="particle-bg"></div>
+        <div class="content-overlay w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-center lg:text-left">
+                        <h1 class="text-5xl lg:text-7xl font-bold mb-6" style="font-family: 'Playfair Display', serif; color: #2C5F5D;">
+                            <span id="typed-name"></span>
+                        </h1>
+                        <p class="text-xl lg:text-2xl mb-8 text-gray-600 leading-relaxed">
+                            Perseverent and goal-oriented student from Romania with strong interests in computer science, mathematics and innovation. 
+                            Engaged in international programs that cultivate leadership, resilience, and adaptability.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <a href="contact.html" class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-teal-600 hover:bg-teal-700 transition-colors">
+                                Get In Touch
+                            </a>
+                            <a href="resources/CV Budis Ingrid.pdf" class="inline-flex items-center px-8 py-3 border-2 border-teal-600 text-base font-medium rounded-lg text-teal-600 hover:bg-teal-50 transition-colors" target="_blank" rel="noopener noreferrer">
+                                View CV
+                            </a>
+                        </div>
+                    </div>
+                    <div class="flex justify-center lg:justify-end">
+                        <div class="relative">
+                            <img src="resources/eu.jpg" alt="Ingrid Budis" class="w-80 h-96 object-cover rounded-2xl shadow-2xl">
+                            <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-coral-500 rounded-full flex items-center justify-center text-white font-bold text-lg" style="background-color: #E07A5F;">
+                                Hello!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4" style="font-family: 'Playfair Display', serif; color: #2C5F5D;">My Journey in Numbers</h2>
+                <p class="text-xl text-gray-600">Quantifying my experiences and achievements</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center card-hover bg-gray-50 p-8 rounded-xl">
+                    <div class="counter text-5xl font-bold mb-2" style="color: #E07A5F;" data-target="4">0</div>
+                    <h3 class="text-xl font-semibold mb-2" style="color: #2C5F5D;">Practical Experiences</h3>
+                    <p class="text-gray-600">International programs and exchanges</p>
+                </div>
+                <div class="text-center card-hover bg-gray-50 p-8 rounded-xl">
+                    <div class="counter text-5xl font-bold mb-2" style="color: #E07A5F;" data-target="15">0</div>
+                    <h3 class="text-xl font-semibold mb-2" style="color: #2C5F5D;">Volunteering Initiatives</h3>
+                    <p class="text-gray-600">Community engagement projects</p>
+                </div>
+                <div class="text-center card-hover bg-gray-50 p-8 rounded-xl">
+                    <div class="counter text-5xl font-bold mb-2" style="color: #E07A5F;" data-target="3">0</div>
+                    <h3 class="text-xl font-semibold mb-2" style="color: #2C5F5D;">Digital Programs</h3>
+                    <p class="text-gray-600">Online learning and certifications</p>
+                </div>
+                <div class="text-center card-hover bg-gray-50 p-8 rounded-xl">
+                    <div class="counter text-5xl font-bold mb-2" style="color: #E07A5F;" data-target="7">0</div>
+                    <h3 class="text-xl font-semibold mb-2" style="color: #2C5F5D;">Certificates</h3>
+                    <p class="text-gray-600">Technical and language certifications</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4" style="font-family: 'Playfair Display', serif; color: #2C5F5D;">Skills & Expertise</h2>
+                <p class="text-xl text-gray-600">Technical proficiencies and soft skills developed through experience</p>
+            </div>
+            
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-semibold mb-6 text-center" style="color: #2C5F5D;">Technical skills</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">C++</span>
+                                <span class="text-sm text-gray-600">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="background-color: #E07A5F; width: 0%;" data-width="100%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">HTML and CSS</span>
+                                <span class="text-sm text-gray-600">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="background-color: #E07A5F; width: 0%;" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">JavaScript</span>
+                                <span class="text-sm text-gray-600">60%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="background-color: #E07A5F; width: 0%;" data-width="80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Electronics</span>
+                                <span class="text-sm text-gray-600">60%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="background-color: #E07A5F; width: 0%;" data-width="80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-semibold mb-6 text-center" style="color: #2C5F5D;">Language Proficiency</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Romanian (Native)</span>
+                                <span class="text-sm text-gray-600">100%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="background-color: #E07A5F; width: 0%;" data-width="100%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">English (C2)</span>
+                                <span class="text-sm text-gray-600">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="background-color: #E07A5F; width: 0%;" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">German (TestDaF)</span>
+                                <span class="text-sm text-gray-600">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="background-color: #E07A5F; width: 0%;" data-width="80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-lg font-semibold mb-4" style="color: #2C5F5D;">Core Competencies</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">Leadership</span>
+                            <span class="px-3 py-1 bg-coral-100 text-coral-800 rounded-full text-sm" style="background-color: #F2CC8F30; color: #E07A5F;">Communication</span>
+                            <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">Problem-Solving</span>
+                            <span class="px-3 py-1 bg-coral-100 text-coral-800 rounded-full text-sm" style="background-color: #F2CC8F30; color: #E07A5F;">Teamwork</span>
+                            <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">Time Management</span>
+                            <span class="px-3 py-1 bg-coral-100 text-coral-800 rounded-full text-sm" style="background-color: #F2CC8F30; color: #E07A5F;">Critical Thinking</span>
+                            <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">Adaptability</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4" style="font-family: 'Playfair Display', serif; color: #2C5F5D;">About Me</h2>
+                <p class="text-xl text-gray-600">Learn more about my background and aspirations</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-2">
+                    <div class="bg-gray-50 rounded-2xl p-8">
+                        <h3 class="text-2xl font-semibold mb-6" style="color: #2C5F5D;">Professional Profile</h3>
+                        <div class="space-y-4 text-gray-700 leading-relaxed">
+                            <p>
+                                I am a motivated and academically driven student from Romania with strong interests in computer science, 
+                                mathematics and innovation. My educational journey at the National College of Informatics in Piatra Neamț 
+                                has provided me with a solid foundation in mathematics-computer science, intensive computer science studies.
+                            </p>
+                            <p>
+                                Through various international programs including Deutschland Plus in Germany, Erasmus+ in Sweden, and 
+                                multiple digital learning initiatives, I have developed strong intercultural competence, leadership skills, 
+                                and adaptability in diverse environments.
+                            </p>
+                            <p>
+                                I am eager to contribute to and benefit from international academic environments that value 
+                                interdisciplinary learning and cultural diversity, while continuing to expand my technical skills 
+                                and global perspective.
+                            </p>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="text-xl font-semibold mb-4" style="color: #2C5F5D;">Education</h4>
+                            <div class="border-l-4 pl-4" style="border-color: #E07A5F;">
+                                <h5 class="font-semibold">National College of Informatics, Piatra Neamț</h5>
+                                <p class="text-gray-600">Mathematics-Computer Science, Intensive Computer Science</p>
+                                <p class="text-sm text-gray-500">2022 - 2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="bg-white rounded-2xl p-6 shadow-lg sticky top-24">
+                        <h3 class="text-xl font-semibold mb-4" style="color: #2C5F5D;">Quick Links</h3>
+                        <div class="space-y-3">
+                            <a href="practical_experience.html" class="block p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+                                <div class="font-medium">Experience</div>
+                                <div class="text-sm text-gray-600">International programs</div>
+                            </a>
+                            <a href="projects.html" class="block p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+                                <div class="font-medium">Projects</div>
+                                <div class="text-sm text-gray-600">Digital initiatives</div>
+                            </a>
+                            <a href="volunteering.html" class="block p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+                                <div class="font-medium">Volunteering</div>
+                                <div class="text-sm text-gray-600">Community work</div>
+                            </a>
+                            <a href="prizes.html" class="block p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+                                <div class="font-medium">Achievements</div>
+                                <div class="text-sm text-gray-600">Certificates & awards</div>
+                            </a>
+                        </div>
+                        
+                        <div class="mt-6 pt-6 border-t">
+                            <a href="contact.html" class="w-full inline-flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-teal-600 hover:bg-teal-700 transition-colors">
+                                Contact Me
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Ingrid Budiș</h3>
+                <p class="text-gray-400 mb-6">Connecting through technology and cultural exchange</p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="https://www.instagram.com/ingridb117?igsh=MWc5YTVjb29zejBmOQ%3D%3D&utm_source=qr" class="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
+                        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 7a5 5 0 100 10 5 5 0 000-10zm6.5-1.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM21 7.25c0-1.9-.5-3.2-1.4-4.1C18.2 1.9 16.9 1.5 15 1.5H9C7.1 1.5 5.8 1.9 4.4 3.1 3.5 4 3 5.3 3 7.25v9.5C3 18.7 3.5 20 4.4 20.9 5.8 22.1 7.1 22.5 9 22.5h6c1.9 0 3.2-.4 4.6-1.6.9-.9 1.4-2.2 1.4-4.15v-9.5zM12 17a5 5 0 110-10 5 5 0 010 10z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/ingridbudis2007" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/ingrid-budis-887aa8397" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                </div>
+                <p class="text-gray-400 text-sm">
+                    © 2025 Ingrid Budiș. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
